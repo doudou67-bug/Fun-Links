@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我做的网址集合</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+  :root{
+    --bg:#07080c;
+    --bg-soft:#0d0f16;
+    --text:#eef1f7;
+    --muted:#8b93a7;
+    --dim:#5d6478;
+    --line:rgba(255,255,255,.09);
+    --line-strong:rgba(255,255,255,.18);
+    --nav-bg:rgba(7,8,12,.72);
+    --card-bg:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.022) 46%,rgba(255,255,255,.04));
+    --card-hover-bg:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 46%,rgba(255,255,255,.05));
+    --card-title:#f4f6fb;
+    --card-desc:#98a0b4;
+    --foot-line:rgba(255,255,255,.07);
+    --chip-hover-bg:rgba(255,255,255,.06);
+    --on-chip-bg:#eef1f7;
+    --on-chip-fg:#0a0b10;
+    --search-bg:rgba(255,255,255,.04);
+    --grid-line:rgba(255,255,255,.035);
+    --glow-a:rgba(139,92,246,.28);
+    --glow-b:rgba(34,211,238,.20);
+    --glow-c:rgba(244,114,182,.14);
+    --tag-color:color-mix(in srgb,var(--accent) 86%,#ffffff);
+    --accent: #8b5cf6;
+    --radius:20px;
+  }
+  [data-theme="light"]{
+    --bg:#f4f5fa;
+    --bg-soft:#ffffff;
+    --text:#11131b;
+    --muted:#565e72;
+    --dim:#858da1;
+    --line:rgba(12,16,28,.12);
+    --line-strong:rgba(12,16,28,.26);
+    --nav-bg:rgba(244,245,250,.8);
+    --card-bg:#ffffff;
+    --card-hover-bg:#ffffff;
+    --card-title:#141721;
+    --card-desc:#5a6276;
+    --foot-line:rgba(12,16,28,.09);
+    --chip-hover-bg:rgba(12,16,28,.06);
+    --on-chip-bg:#141721;
+    --on-chip-fg:#f7f8fc;
+    --search-bg:#ffffff;
+    --grid-line:rgba(15,20,35,.05);
+    --glow-a:rgba(139,92,246,.16);
+    --glow-b:rgba(34,211,238,.12);
+    --glow-c:rgba(244,114,182,.10);
+    --tag-color:color-mix(in srgb,var(--accent) 74%,#05070d);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.6;
+    min-height:100vh;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    transition:background-color .35s ease,color .35s ease;
+  }
+
+  .backdrop{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(900px 520px at 12% -6%, var(--glow-a), transparent 62%),
+      radial-gradient(820px 480px at 88% 2%, var(--glow-b), transparent 60%),
+      radial-gradient(760px 520px at 50% 108%, var(--glow-c), transparent 65%);
+  }
+  .grain{
+    position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.4;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(circle at 50% 20%, #000 0%, transparent 78%);
+    -webkit-mask-image:radial-gradient(circle at 50% 20%, #000 0%, transparent 78%);
+  }
+
+  .nav{
+    position:sticky;top:0;z-index:20;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:14px clamp(16px,4vw,48px);
+    background:var(--nav-bg);
+    backdrop-filter:blur(18px) saturate(140%);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);}
+  .brand-mark{
+    width:26px;height:26px;border-radius:8px;
+    background:linear-gradient(135deg,#8b5cf6,#22d3ee);
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:900;color:#07080c;
+    box-shadow:0 6px 18px -6px rgba(139,92,246,.9);
+  }
+  .brand-text{font-size:15px;font-weight:700;letter-spacing:.02em;}
+  .nav-tools{display:flex;align-items:center;gap:10px;}
+  .nav-meta{display:none;font-size:12px;color:var(--dim);letter-spacing:.14em;text-transform:uppercase;}
+  @media(min-width:820px){.nav-meta{display:inline;}}
+  .icon-btn{
+    width:38px;height:38px;border-radius:12px;
+    display:inline-flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);background:var(--search-bg);
+    color:var(--text);font-size:15px;cursor:pointer;
+    transition:.22s ease;
+  }
+  .icon-btn:hover{border-color:var(--line-strong);transform:translateY(-1px);}
+  .btn-shuffle{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:9px 16px;border-radius:999px;
+    border:1px solid var(--line-strong);background:var(--search-bg);
+    color:var(--text);font-family:inherit;font-size:13px;font-weight:500;
+    cursor:pointer;transition:.25s ease;white-space:nowrap;
+  }
+  .btn-shuffle:hover{
+    border-color:rgba(139,92,246,.7);
+    background:rgba(139,92,246,.14);
+    box-shadow:0 10px 26px -14px rgba(139,92,246,.9);
+  }
+  .btn-shuffle:active{transform:scale(.97);}
+
+  .wrap{
+    position:relative;z-index:1;max-width:1200px;margin:0 auto;
+    padding:clamp(40px,7vw,88px) clamp(16px,4vw,48px) 96px;
+  }
+  .hero{padding-bottom:clamp(24px,4vw,40px);}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:6px 14px;border-radius:999px;
+    border:1px solid var(--line);background:var(--search-bg);
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+    margin-bottom:22px;
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:#22d3ee;box-shadow:0 0 10px 2px rgba(34,211,238,.7);}
+  .title{
+    font-size:clamp(40px,8.6vw,78px);line-height:1.04;font-weight:900;letter-spacing:-.02em;
+    background:linear-gradient(100deg,#ffffff 8%,#d9d5ff 38%,#8b5cf6 66%,#22d3ee 96%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  [data-theme="light"] .title{
+    background:linear-gradient(100deg,#1a1c26 6%,#4c3fa8 40%,#7c3aed 68%,#0891b2 96%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .subtitle{
+    display:block;margin-top:18px;max-width:640px;
+    font-size:clamp(14px,1.8vw,17px);line-height:1.75;color:var(--muted);font-weight:300;
+  }
+  .subtitle em{font-style:normal;color:var(--text);font-weight:500;}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;}
+  .stat{
+    display:flex;align-items:baseline;gap:7px;padding:8px 15px;
+    border-radius:12px;border:1px solid var(--line);background:var(--search-bg);
+  }
+  .stat-num{font-size:20px;font-weight:900;color:var(--text);font-variant-numeric:tabular-nums;}
+  .stat-label{font-size:12px;color:var(--muted);letter-spacing:.06em;}
+
+  .toolbar{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+    margin-top:clamp(10px,2vw,18px);padding-top:26px;border-top:1px solid var(--line);
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:8px 14px;border-radius:999px;
+    border:1px solid var(--line);background:transparent;
+    color:var(--muted);font-family:inherit;font-size:13px;cursor:pointer;transition:.2s ease;
+  }
+  .chip b{font-weight:700;font-size:11px;color:var(--dim);}
+  .chip:hover{color:var(--text);border-color:var(--line-strong);background:var(--chip-hover-bg);}
+  .chip.is-on{color:var(--on-chip-fg);background:var(--on-chip-bg);border-color:var(--on-chip-bg);font-weight:700;}
+  .chip.is-on b{color:color-mix(in srgb,var(--on-chip-fg) 55%,transparent);}
+
+  .search{
+    display:flex;align-items:center;gap:9px;flex:1 1 260px;max-width:360px;
+    padding:9px 14px;border-radius:12px;border:1px solid var(--line);
+    background:var(--search-bg);transition:.2s ease;
+  }
+  .search:focus-within{
+    border-color:rgba(139,92,246,.65);
+    box-shadow:0 0 0 4px rgba(139,92,246,.12);
+  }
+  .search svg{flex:none;opacity:.5;}
+  .search input{
+    flex:1;min-width:0;border:0;background:transparent;color:var(--text);
+    font-family:inherit;font-size:13.5px;outline:none;
+  }
+  .search input::placeholder{color:var(--dim);}
+
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(288px,1fr));
+    gap:18px;margin-top:28px;
+  }
+  .card{
+    position:relative;display:flex;flex-direction:column;gap:12px;
+    min-height:220px;padding:24px 22px 20px;
+    border-radius:var(--radius);border:1px solid var(--line);
+    background:var(--card-bg);
+    text-decoration:none;color:inherit;overflow:hidden;isolation:isolate;
+    transition:transform .32s cubic-bezier(.2,.8,.2,1),border-color .32s ease,box-shadow .32s ease,background .35s ease;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:2px;
+    background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.85;
+  }
+  .card::after{
+    content:"";position:absolute;width:220px;height:220px;right:-90px;bottom:-120px;border-radius:50%;
+    background:radial-gradient(circle,var(--accent),transparent 66%);
+    opacity:.16;filter:blur(8px);z-index:-1;transition:opacity .32s ease,transform .32s ease;
+  }
+  .card:hover,.card:focus-visible{
+    transform:translateY(-6px);
+    border-color:color-mix(in srgb,var(--accent) 55%,transparent);
+    box-shadow:0 28px 50px -28px color-mix(in srgb,var(--accent) 70%,transparent);
+  }
+  [data-theme="light"] .card:hover{
+    box-shadow:0 22px 44px -24px color-mix(in srgb,var(--accent) 55%,rgba(20,24,40,.3));
+  }
+  .card:hover::after{opacity:.3;transform:scale(1.15);}
+  .card:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .idx{
+    font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--dim);
+    font-variant-numeric:tabular-nums;
+  }
+  .card.is-seen .idx{color:var(--accent);}
+  .tag{
+    display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;
+    font-size:11px;font-weight:500;letter-spacing:.04em;
+    color:var(--tag-color);
+    background:color-mix(in srgb,var(--accent) 16%,transparent);
+    border:1px solid color-mix(in srgb,var(--accent) 36%,transparent);
+    white-space:nowrap;
+  }
+  .card-title{
+    display:block;font-size:20px;line-height:1.34;font-weight:700;
+    letter-spacing:-.01em;color:var(--card-title);
+  }
+  .card-desc{
+    display:block;flex:1;font-size:13.5px;line-height:1.72;font-weight:300;color:var(--card-desc);
+  }
+  .card-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding-top:12px;border-top:1px solid var(--foot-line);
+  }
+  .host{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--dim);letter-spacing:.02em;}
+  .host-dot{
+    width:5px;height:5px;border-radius:50%;
+    background:color-mix(in srgb,var(--accent) 80%,#ffffff);
+    box-shadow:0 0 8px 1px color-mix(in srgb,var(--accent) 70%,transparent);
+  }
+  .go{
+    font-size:12px;font-weight:500;color:var(--accent);
+    display:inline-flex;align-items:center;gap:4px;transition:gap .25s ease;
+  }
+  .card:hover .go{gap:8px;}
+  .card.is-down{opacity:.62;}
+  .card.is-down:hover{opacity:.9;}
+
+  .card.is-soon{
+    border-style:dashed;
+    border-color:color-mix(in srgb,var(--accent) 45%,var(--line));
+    background:transparent;
+    cursor:default;
+  }
+  .card.is-soon::after{opacity:.08;}
+  .card.is-soon:hover{transform:none;box-shadow:none;border-color:color-mix(in srgb,var(--accent) 45%,var(--line));}
+  .card.is-soon:hover::after{opacity:.08;transform:none;}
+  .card.is-soon .go{color:var(--dim);}
+
+  mark{
+    background:color-mix(in srgb,var(--accent) 38%,transparent);
+    color:inherit;border-radius:3px;padding:0 2px;
+  }
+
+  .empty{
+    display:none;margin-top:56px;padding:46px 20px;text-align:center;
+    border:1px dashed var(--line-strong);border-radius:var(--radius);
+  }
+  .empty-title{display:block;font-size:15px;font-weight:500;color:var(--text);}
+  .empty-sub{display:block;margin-top:8px;font-size:12.5px;color:var(--dim);}
+
+  .foot{
+    position:relative;z-index:1;max-width:1200px;margin:0 auto;
+    padding:0 clamp(16px,4vw,48px) 60px;
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+    font-size:12px;color:var(--dim);letter-spacing:.04em;
+  }
+  .foot-note{display:block;max-width:600px;line-height:1.8;}
+  .foot-mark{display:inline-flex;align-items:center;gap:6px;}
+
+  @keyframes rise{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+  .card{animation:rise .5s cubic-bezier(.2,.8,.2,1) both;}
+  .hero > *{animation:rise .6s cubic-bezier(.2,.8,.2,1) both;}
+  .hero .title{animation-delay:.06s;}
+  .hero .subtitle{animation-delay:.12s;}
+  .hero .stats{animation-delay:.18s;}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+</style>
+</head>
+<body>
+<div class="backdrop"></div>
+<div class="grain"></div>
+
+<header class="nav">
+  <a class="brand" href="#top">
+    <span class="brand-mark">网</span>
+    <span class="brand-text">我做的网址集合</span>
+  </a>
+  <div class="nav-tools">
+    <span class="nav-meta">Personal Site Index</span>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="切换主题"><span>☀</span></button>
+    <button class="btn-shuffle" id="shuffleBtn" type="button">
+      <span>随便逛一个</span><span aria-hidden="true">↗</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <span class="eyebrow"><span class="dot"></span><span>My Web Projects</span></span>
+    <h1 class="title">我做的<br>网址集合</h1>
+    <p class="subtitle">
+      这些都是我自己动手做的小站：<em>小游戏、实用工具、资源导航</em>。
+      有的用来玩，有的用来自学，有的纯粹是想试试能不能做出来。点卡片就能打开。
+    </p>
+    <div class="stats">
+      <div class="stat"><span class="stat-num" id="statTotal">13</span><span class="stat-label">个站点</span></div>
+      <div class="stat"><span class="stat-num" id="statLive">13</span><span class="stat-label">个可打开</span></div>
+      <div class="stat"><span class="stat-num" id="statSeen">0</span><span class="stat-label">个已看过</span></div>
+    </div>
+  </section>
+
+  <section class="toolbar" aria-label="筛选与搜索">
+    <div class="chips" id="chips"></div>
+    <label class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+      <input id="searchInput" type="search" placeholder="搜索标题、描述或域名…（按 / 快速聚焦）" autocomplete="off">
+    </label>
+  </section>
+
+  <section class="grid" id="grid" aria-live="polite"></section>
+  <div class="empty" id="empty">
+    <span class="empty-title">没有找到匹配的站点</span>
+    <span class="empty-sub">换个关键词，或者点「全部」看看所有站点</span>
+  </div>
+</main>
+
+<footer class="foot">
+  <span class="foot-note">共 <span id="footCount">13</span> 个页面 · 点击卡片在新窗口打开 · 已看过的会留下记号</span>
+  <span class="foot-mark"><span aria-hidden="true">✦</span><span>全部由我亲手制作</span></span>
+</footer>
+
+<script>
+var CATS = [
+  { id:'all',   label:'全部',   n:0 },
+  { id:'game',  label:'小游戏', n:0 },
+  { id:'tool',  label:'工具',   n:0 },
+  { id:'nav',   label:'导航',   n:0 },
+  { id:'other', label:'其他',   n:0 }
+];
+
+var SITES = [
+  { title:'PONG · 1972', cat:'game', host:'gicp.fun', url:'https://gicp.fun/s/47leem/', accent:'#8b5cf6',
+    desc:'街机时代的乒乓复刻：W/S 或 ↑/↓ 控拍，空格发球，P 暂停。支持双人同屏，手机上用手指拖动也行。' },
+  { title:'霓虹弹球 · Neon Breakout', cat:'game', host:'gicp.fun', url:'https://gicp.fun/s/eti0pg/', accent:'#a855f7',
+    desc:'霓虹光效的打砖块：用挡板接住弹球，一块一块把整屏砖块清空，越往后球速越快。' },
+  { title:'Mini MC · 迷你我的世界', cat:'game', host:'z.wiki', url:'https://z.wiki/u/sAbuNceOv', accent:'#60a5fa',
+    desc:'浏览器里开一个方块世界：WASD 移动、空格跳跃、左键挖掘、右键放置，数字键 1–6 换手里的方块。' },
+  { title:'棋台 2.0 · 国际象棋', cat:'game', host:'z.wiki', url:'https://z.wiki/u/7Lt1un2Nw', accent:'#c084fc',
+    desc:'能跟电脑下棋的棋盘：四档难度对应 800 到 2000 分，带等级分战绩、棋谱回放和 8 道一步杀残局题，吃过路兵、易位、升变都齐。' },
+  { title:'群问答板 · 稳定版', cat:'tool', host:'gicp.fun', url:'https://gicp.fun/s/cfdgoh/', accent:'#22d3ee',
+    desc:'群友提问、管理员回复的在线问答板：分类标签、点赞排序、紧急置顶、关键词搜索和解决率统计都齐了。' },
+  { title:'多语言翻译聚合工具', cat:'tool', host:'z.wiki', url:'https://z.wiki/u/3xgzDeqvL', accent:'#2dd4bf',
+    desc:'把百度、DeepL、Yandex、Reverso、Linguee、阿里翻译六家放在一页，同一个词换着翻，挑最顺的那句。' },
+  { title:'星核助手 · 浏览器离线 AI', cat:'tool', host:'z.wiki', url:'https://z.wiki/u/Hxg52pCFX', accent:'#38bdf8',
+    desc:'Qwen2.5 小模型直接跑在网页里，首次下载模型后就能断网聊天，还能上传 txt/md 文档让它读着回答。' },
+  { title:'大文件扫描器 · 150MB 起', cat:'tool', host:'z.wiki', url:'https://z.wiki/u/7X3gDdHl2', accent:'#06b6d4',
+    desc:'一段 Python 脚本：扫桌面、下载、文档三个文件夹，把 150MB 以上的大文件按体积从大到小列出来，顺手告诉你总共占了多少。' },
+  { title:'大文件扫描器 · 目录占用版', cat:'tool', host:'z.wiki', url:'https://z.wiki/u/TQUmapVF7', accent:'#14b8a6',
+    desc:'同一个想法的加强版：先算三个文件夹各占多少，列出每个目录里最大的 10 项，再单独揪出 50MB–150MB 的中等文件。' },
+  { title:'MC 整蛊指令台', cat:'tool', host:'z.wiki', url:'https://z.wiki/u/S3F3iqo1o', accent:'#84cc16',
+    desc:'84 条我的世界整蛊指令，按药水、粒子、标题、音效、生物、地形分好类，风险分三档标清楚，点一下就复制，还能自己改数字生成指令。' },
+  { title:'Fun Links · Minecraft Collection', cat:'nav', host:'z.wiki', url:'https://z.wiki/u/CI2JIu4zg', accent:'#a3e635',
+    desc:'23 个 Minecraft 相关站点的收藏夹：Eaglercraft 网页版、启动器、资源下载、小游戏和几个本地小脚本。' },
+  { title:'奇猫宇宙 · 猫小九资源导航', cat:'nav', host:'gicp.fun', url:'https://gicp.fun/s/3qb0kq/', accent:'#84cc16',
+    desc:'猫小九的全渠道入口：18 个链接覆盖小说、漫画、有声书和周边，还顺带收进猫七夜、猫天一等同宇宙作品。' },
+  { title:'我的世界下载页', cat:'other', host:'axxiu.cn', url:'https://www.axxiu.cn/project/ddLFiUU1/', accent:'#f59e0b',
+    desc:'我的世界客户端、启动器和资源下载都收在这一页，装什么版本、下哪个启动器，从这里进去就行。' }
+];
+
+var state = { cat:'all', q:'' };
+var SEEN_KEY = 'site_index_seen_v1';
+var THEME_KEY = 'site_index_theme_v1';
+var seen = loadSeen();
+
+var gridEl   = document.getElementById('grid');
+var emptyEl  = document.getElementById('empty');
+var chipsEl  = document.getElementById('chips');
+var searchEl = document.getElementById('searchInput');
+var countEl  = document.getElementById('footCount');
+var seenEl   = document.getElementById('statSeen');
+var liveEl   = document.getElementById('statLive');
+var totalEl  = document.getElementById('statTotal');
+var themeBtn = document.getElementById('themeBtn');
+var root     = document.documentElement;
+
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function pad2(n){ return n < 10 ? '0' + n : '' + n; }
+function catLabel(id){
+  for (var i = 0; i < CATS.length; i++) { if (CATS[i].id === id) return CATS[i].label; }
+  return '其他';
+}
+function highlight(text, q){
+  var safe = esc(text);
+  if (!q) return safe;
+  var pattern = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  try {
+    return safe.replace(new RegExp('(' + pattern + ')', 'gi'), '<mark>$1</mark>');
+  } catch (e) {
+    return safe;
+  }
+}
+function loadSeen(){
+  try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '{}'); } catch (e) { return {}; }
+}
+function saveSeen(){
+  try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch (e) {}
+}
+function seenCount(){
+  var n = 0;
+  for (var i = 0; i < SITES.length; i++) { if (seen[SITES[i].url]) n++; }
+  return n;
+}
+
+function applyTheme(t){
+  root.setAttribute('data-theme', t);
+  themeBtn.innerHTML = '<span>' + (t === 'light' ? '☾' : '☀') + '</span>';
+  themeBtn.setAttribute('aria-label', t === 'light' ? '切换到深色' : '切换到浅色');
+  try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+}
+(function initTheme(){
+  var saved = '';
+  try { saved = localStorage.getItem(THEME_KEY) || ''; } catch (e) {}
+  if (!saved) {
+    saved = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
+  applyTheme(saved);
+})();
+themeBtn.addEventListener('click', function(){
+  applyTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+});
+
+function buildChips(){
+  var html = '';
+  for (var i = 0; i < CATS.length; i++) {
+    var c = CATS[i];
+    var n = c.id === 'all' ? SITES.length : SITES.filter(function(s){ return s.cat === c.id; }).length;
+    html += '<button class="chip' + (state.cat === c.id ? ' is-on' : '') + '" type="button" data-cat="' + c.id + '">'
+          + '<span>' + esc(c.label) + '</span><b>' + n + '</b></button>';
+  }
+  chipsEl.innerHTML = html;
+}
+
+function cardHTML(s, index){
+  var q = state.q.trim();
+  var isSeen = !!seen[s.url];
+  var tag = s.soon
+    ? '<span class="tag">在做中</span>'
+    : s.down
+      ? '<span class="tag" style="--accent:#f87171;--tag-color:#fca5a5;background:rgba(248,113,113,.12);border-color:rgba(248,113,113,.32)">暂不可访问</span>'
+      : '<span class="tag">' + esc(catLabel(s.cat)) + '</span>';
+
+  var cls = 'card' + (s.down ? ' is-down' : '') + (s.soon ? ' is-soon' : '') + (isSeen ? ' is-seen' : '');
+  var style = 'style="--accent:' + s.accent + ';animation-delay:' + (index * 0.045) + 's"';
+  var idxHTML = '<span class="card-top"><span class="idx">' + (isSeen ? '✓' : pad2(index + 1)) + '</span>' + tag + '</span>';
+  var bodyHTML = '<span class="card-title">' + highlight(s.title, q) + '</span>'
+    + '<span class="card-desc">' + highlight(s.desc, q) + '</span>'
+    + '<span class="card-foot">'
+    +   '<span class="host"><span class="host-dot"></span><span>' + esc(s.host) + '</span></span>'
+    +   '<span class="go"><span>' + (s.soon ? '敬请期待' : (isSeen ? '再看' : '打开')) + '</span>'
+    +   (s.soon ? '' : '<span aria-hidden="true">↗</span>') + '</span>'
+    + '</span>';
+
+  if (s.soon) {
+    return '<div class="' + cls + '" ' + style + '>' + idxHTML + bodyHTML + '</div>';
+  }
+  return '<a class="' + cls + '" href="' + esc(s.url) + '" data-url="' + esc(s.url) + '" '
+    + 'target="_blank" rel="noopener noreferrer" ' + style + '>' + idxHTML + bodyHTML + '</a>';
+}
+
+function render(){
+  var q = state.q.trim().toLowerCase();
+  var list = SITES.filter(function(s){
+    if (state.cat !== 'all' && s.cat !== state.cat) return false;
+    if (!q) return true;
+    var hay = (s.title + ' ' + s.desc + ' ' + s.host + ' ' + catLabel(s.cat)).toLowerCase();
+    return hay.indexOf(q) !== -1;
+  });
+
+  gridEl.innerHTML = list.map(cardHTML).join('');
+  emptyEl.style.display = list.length ? 'none' : 'block';
+  countEl.textContent = list.length;
+  seenEl.textContent = seenCount();
+  totalEl.textContent = SITES.length;
+  liveEl.textContent = SITES.filter(function(s){ return s.url && !s.down; }).length;
+}
+
+chipsEl.addEventListener('click', function(e){
+  var btn = e.target.closest('.chip');
+  if (!btn) return;
+  state.cat = btn.getAttribute('data-cat');
+  buildChips();
+  render();
+});
+
+searchEl.addEventListener('input', function(){
+  state.q = searchEl.value;
+  render();
+});
+
+searchEl.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') {
+    searchEl.value = '';
+    state.q = '';
+    render();
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if (e.key === '/' && document.activeElement !== searchEl) {
+    e.preventDefault();
+    searchEl.focus();
+  }
+  if (e.key === 'Escape' && document.activeElement === searchEl) {
+    searchEl.blur();
+  }
+});
+
+gridEl.addEventListener('click', function(e){
+  var card = e.target.closest('.card');
+  if (!card) return;
+  var url = card.getAttribute('data-url');
+  if (!url || seen[url]) return;
+  seen[url] = 1;
+  saveSeen();
+  card.classList.add('is-seen');
+  var idx = card.querySelector('.idx');
+  var go  = card.querySelector('.go');
+  if (idx) idx.textContent = '✓';
+  if (go) go.firstChild.textContent = '再看';
+  seenEl.textContent = seenCount();
+});
+
+document.getElementById('shuffleBtn').addEventListener('click', function(){
+  var live = SITES.filter(function(s){ return s.url && !s.down; });
+  if (!live.length) return;
+  var pick = live[Math.floor(Math.random() * live.length)];
+  window.open(pick.url, '_blank', 'noopener');
+});
+
+buildChips();
+render();
+</script>
+</body>
+</html>
